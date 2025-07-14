@@ -1,4 +1,5 @@
 #region - Bibliotecas 
+
 from flask import Flask, request, jsonify
 import os
 import re
