@@ -22,6 +22,27 @@ token = os.environ.get("TOKEN")                               # Token de seguran
 id_instancia = os.environ.get("ID_INSTANCIA")                 # ID da Instancia Z-API 
 token_instancia = os.environ.get("TOKEN_INSTANCIA")           # Token da Instancia Z-API 
 system_instruction = os.environ.get("SYSTEM_INSTRUCTIONS")
+system_instruction_intro = os.environ.get("SYSTEM_INSTRUCTIONS_INTRO")
+system_instruction_cartao = os.environ.get("SYSTEM_INSTRUCTIONS_CARTAO")
+prompt_base = os.environ.get("PRONPT_CARTAO")
+prompt_escritorio = os.environ.get("PRONPT_ESCRITORIO")
+prompt_salas_clube = os.environ.get("PRONPT_SALA_CLUBE")
+prompt_jusbrasil = os.environ.get("PRONPT_JUSBRASIL")
+prompt_ted = os.environ.get("PRONPT_TED")
+prompt_medihon = os.environ.get("PRONPT_MEDIHON")
+prompt_inscricao = os.environ.get("PRONPT_INSCRICAO")
+prompt_transporte_oab = os.environ.get("PRONPT_TRASPORTE")
+prompt_cartao = os.environ.get("PRONPT_CARTAO")
+prompt_prerrogativa = os.environ.get("PRONPT_PRERROGATIVA")
+prompt_navegador = os.environ.get("PRONPT_NAVEGADOR")
+prompt_certificado = os.environ.get("PRONPT_CERTIFICADO")
+prompt_celeridade = os.environ.get("PRONPT_CELERIDADE")
+prompt_anuidade = os.environ.get("PRONPT_ANUIDADE")
+prompt_financeiro = os.environ.get("PRONPT_FINANCEIRO")
+prompt_inss = os.environ.get("PRONPT_INSS")
+prompt_certidao = os.environ.get("PRONPT_CERTIDAO")
+prompt_exame_ordem = os.environ.get("PRONPT_EXAME")
+prompt_sociedades = os.environ.get("PRONPT_SOCIEDADE")
 audio_bucket_name = os.environ.get("AUDIO_BUCKET_NAME")       # Google Cloud Storage - Nome do Bucket para armazenamento de AUDIOS
 image_bucket_name = os.environ.get("IMAGE_BUCKET_NAME")       # Google Cloud Storage - Nome do Bucket para armazenamento de IMAGENS
 path_credential = os.environ.get("PATH_FB_CREDENTIAL")        # Path para JSON contendo Google Firebase Admin SDK - Credencial acesso
@@ -72,23 +93,166 @@ safety_settings = [
 ]
 
 model = genai.GenerativeModel(
-        model_name="models/gemini-2.0-flash",
+        model_name="models/gemini-2.5-flash",
         generation_config=generation_config,
         system_instruction=system_instruction,
         safety_settings=safety_settings
     )
 
+model_1 = genai.GenerativeModel(
+        model_name="models/gemini-2.5-flash",
+        generation_config=generation_config,
+        system_instruction=system_instruction_intro,
+        safety_settings=safety_settings
+    )
+
+model_medihon = genai.GenerativeModel(
+        model_name="models/gemini-2.5-flash",
+        generation_config=generation_config,
+        system_instruction=prompt_medihon,
+        safety_settings=safety_settings
+    )
+
+model_navegador = genai.GenerativeModel(
+        model_name="models/gemini-2.5-flash",
+        generation_config=generation_config,
+        system_instruction=prompt_navegador,
+        safety_settings=safety_settings
+    )
+
+
+model_card = genai.GenerativeModel(
+        model_name="models/gemini-2.5-flash",
+        generation_config=generation_config,
+        system_instruction=prompt_base,
+        safety_settings=safety_settings
+    )
+
+model_prerrogativa = genai.GenerativeModel(
+        model_name="models/gemini-2.5-flash",
+        generation_config=generation_config,
+        system_instruction=prompt_prerrogativa,
+        safety_settings=safety_settings
+    )
+
+model_financeiro = genai.GenerativeModel(
+        model_name="models/gemini-2.5-flash",
+        generation_config=generation_config,
+        system_instruction=prompt_financeiro,
+        safety_settings=safety_settings
+    )
+
+model_sociedades = genai.GenerativeModel(
+        model_name="models/gemini-2.5-flash",
+        generation_config=generation_config,
+        system_instruction=prompt_sociedades,
+        safety_settings=safety_settings
+    )
+
+
+
+model_ted = genai.GenerativeModel(
+        model_name="models/gemini-2.5-flash",
+        generation_config=generation_config,
+        system_instruction=prompt_ted,
+        safety_settings=safety_settings
+    )
+
+model_anuidade = genai.GenerativeModel(
+        model_name="models/gemini-2.5-flash",
+        generation_config=generation_config,
+        system_instruction=prompt_anuidade,
+        safety_settings=safety_settings
+    )
+
+model_inscricao = genai.GenerativeModel(
+        model_name="models/gemini-2.5-flash",
+        generation_config=generation_config,
+        system_instruction=prompt_inscricao,
+        safety_settings=safety_settings
+    )
+
+
+model_celeridade = genai.GenerativeModel(
+        model_name="gemini-2.5-flash",
+        generation_config=generation_config,
+        system_instruction=prompt_celeridade,
+        safety_settings=safety_settings
+    )
+model_exame = genai.GenerativeModel(
+        model_name="models/gemini-2.5-flash",
+        generation_config=generation_config,
+        system_instruction=prompt_exame_ordem,
+        safety_settings=safety_settings
+    )
+
+
+model_transporte = genai.GenerativeModel(
+        model_name="models/gemini-2.5-flash",
+        generation_config=generation_config,
+        system_instruction=prompt_transporte_oab,
+        safety_settings=safety_settings
+    )
+model_inss = genai.GenerativeModel(
+        model_name="models/gemini-2.5-flash",
+        generation_config=generation_config,
+        system_instruction=prompt_inss,
+        safety_settings=safety_settings
+    )
+
+
+model_certidao = genai.GenerativeModel(
+        model_name="models/gemini-2.5-flash",
+        generation_config=generation_config,
+        system_instruction=prompt_certidao,
+        safety_settings=safety_settings
+    )
+
+
+model_salas_clube = genai.GenerativeModel(
+        model_name="models/gemini-2.5-flash",
+        generation_config=generation_config,
+        system_instruction=prompt_salas_clube,
+        safety_settings=safety_settings
+    )
+model_cartao = genai.GenerativeModel(
+        model_name="models/gemini-2.5-flash",
+        generation_config=generation_config,
+        system_instruction=prompt_cartao,
+        safety_settings=safety_settings
+    )
+model_jusbrasil = genai.GenerativeModel(
+        model_name="models/gemini-2.5-flash",
+        generation_config=generation_config,
+        system_instruction=prompt_jusbrasil,
+        safety_settings=safety_settings
+    )
+
+model_certificado = genai.GenerativeModel(
+        model_name="models/gemini-2.5-flash",
+        generation_config=generation_config,
+        system_instruction=prompt_certificado,
+        safety_settings=safety_settings
+    )
+
+model_escritorio = genai.GenerativeModel(
+        model_name="models/gemini-2.5-flash",
+        generation_config=generation_config,
+        system_instruction=prompt_escritorio,
+        safety_settings=safety_settings
+    )
+
 model_introducao = genai.GenerativeModel(
-        model_name="models/gemini-2.0-flash",
+        model_name="models/gemini-2.5-flash",
         generation_config=generation_config,
         system_instruction=system_instruction_introducao,
         safety_settings=safety_settings
     )
 genai.configure(api_key=my_api_key)
-audio_model = genai.GenerativeModel(model_name="models/gemini-1.5-pro-latest",
+audio_model = genai.GenerativeModel(model_name="models/gemini-2.5-flash",
         generation_config=audio_generation_config,
         safety_settings=safety_settings)
-image_model = genai.GenerativeModel(model_name="models/gemini-1.5-pro-latest",
+image_model = genai.GenerativeModel(model_name="models/gemini-2.5-flash",
         generation_config=image_generation_config,
         safety_settings=safety_settings)
 #endregion
@@ -105,6 +269,19 @@ app = Flask(__name__)
 @app.route(f"/instancia/{id_instancia}/receive", methods=["POST"])
 def receive():   
     data = request.json    
+    print("DEBUG DATA:", data) 
+    message_id = data.get("messageId") or data.get("id") or data.get("msgId")
+
+    if message_id:
+        lock_ref = db.collection("locks").document(message_id)
+        if lock_ref.get().exists:
+            print("⚠️ Mensagem duplicada ignorada:", message_id)
+            return jsonify({"status": "Ok"}), 200
+        
+        # Marca mensagem como processada
+        lock_ref.set({"processed": True})   
+
+
     handled = False
 
    # Verifica se memsagem é destinada à instancia 
@@ -123,10 +300,30 @@ def receive():
         # Verifica se contato já existe na base de dados
         contact = exist_contact(tel)
         if contact == False:
-            store_contact(tel)
-            message_history = []
+           store_contact(tel)
+           message_history = []
+
+            # Usuário novo
+           nome_contato = None
+           cidade_contato = None
+           estado_contato = None
+           area_contato = None
         else:
             message_history = get_menssages(tel)
+
+    # 🔥 Busca dados na collection "requests"
+            dados_usuario = buscar_dados_por_telefone(tel)
+
+            if dados_usuario:
+                nome_contato = dados_usuario.get("nome")
+                cidade_contato = dados_usuario.get("cidade")
+                estado_contato = dados_usuario.get("estado")
+                area_contato = dados_usuario.get("area")
+            else:
+                nome_contato = None
+                cidade_contato = None
+                estado_contato = None
+                area_contato = None
                    
 
         # Tratamento de Mensagens de TEXTO 
@@ -174,6 +371,7 @@ def receive():
 
 
         # Tratamento de Mensagens de AUDIO
+        # Tratamento de Mensagens de AUDIO
         if data.get("audio") and  data["audio"].get("audioUrl"):
             url_media = data.get("audio").get("audioUrl")                                                   
             mime_type = data.get("audio").get("mimeType")  
@@ -182,13 +380,32 @@ def receive():
 
             media = download_media(url_media, tel)                      # Efetua o download do arquivo de audio
             if media:
+                print("SALVANDO AUDIO:")
                 file_name = store_audio(media, tel, mime_type)          # Salva audio em bucket do Google Cloud Storage 
                 if file_name:                                        
                     try:               
                         # Realiza a transcrição de Audio para Texto (Speech-to-Text) utilizando Google Gemini / multimodal prompt   
-                        path_media = f"/{path_audio_messages}/{file_name}"     
-                        audio_media = genai.upload_file(path=path_media, mime_type=mime_type)  
-                        audio_analysis = audio_model.generate_content(["Transcreva este audio", audio_media])  
+                        path_media = f"/{path_audio_messages}/{file_name}"   
+
+                        with open(path_media, "rb") as f:
+                            audio_data = f.read()
+ 
+                        audio_analysis = audio_model.generate_content([
+                                 {
+                                      "role": "user",
+                                      "parts": [
+                                           {"text": "Transcreva este áudio em português."},
+                                           {"mime_type": mime_type, "data": audio_data}
+                                               
+                                      ]
+                                 }
+                        ])
+
+            
+                                                                                                                                  
+
+
+
                         audio_transcript = audio_analysis.text  
                         
                         # Salva mensagem em banco NO-SQL. 
@@ -202,7 +419,7 @@ def receive():
                             role = "model"                                  # role=model => mensagem enviada pela IA
                             store_message(tel, role, response, id_message)              # Salva mensagem em banco NO-SQL. 
                         insert_internal_error("audio_analysis", f"Exception - {e}", tel)    
-                        return jsonify({"status": "Ok"}), 200   
+                        return jsonify({"status": "Ok"}), 200
 
         # Verifica se usuário deseja encerrar ou reativar o serviço
         if body_message.upper() == "PARAR MENSAGENS":
@@ -223,21 +440,121 @@ def receive():
             return
         
 
+       
+        mensagem = body_message.lower()
 
-        condicao = get_condicao_atual(tel)
 
-        if condicao == "":
-            chat = model.start_chat(history=message_history) 
-            chat.send_message(body_message)
-            response = chat.last.text # 
+        if mensagem == "0":
+            limpar_menu_ativo(tel)
+            
+            send_text_message(
+                tel,
+                "Você voltou ao menu principal.\n\nEscolha uma opção:\n1️⃣ Prerrogativas\n2️⃣ Certidões\n3️⃣ Exame\n4️⃣ Salas\n5️⃣ TED\n6️⃣ Sociedades\n7️⃣ Inscrição\n8️⃣Anuidade, \n 9️⃣  Certificado Digital \n   Ah, e uma super novidade! 🤩 A IX Conferência Estadual da Advocacia Baiana acontecerá nos dias 29 e 30 de julho em Feira de Santana. Para saber mais, acesse: [https://www.oab-ba.org.br/noticia/ix-conferencia-estadual-da-advocacia-baiana-acontece-em-feira-de-santana "
+            )
+            return
+        
+        menu_ativo = buscar_menu_ativo(tel)
+
+        if mensagem in ["1","2","3","4","5","6","7","8","9"]:
+            salvar_menu_ativo(tel, mensagem)
+            menu_ativo = mensagem
+
+
+       
+       
+
+        if menu_ativo:
+
+    
+        
+            if menu_ativo == "1":
+                prompt_personalizado = prompt_prerrogativa.format(body_message=body_message)
+                chat = model_prerrogativa.start_chat(history=message_history)
+                chat.send_message(prompt_personalizado)
+                response = chat.last.text
+
+
+
+
+            elif menu_ativo == "2":
+                salvar_menu_ativo(tel, "2")
+
+                prompt_personalizado = prompt_certidao.format(body_message=body_message)
+                chat = model_certidao.start_chat(history=message_history)
+                chat.send_message(prompt_personalizado)
+                response = chat.last.text
+
+
+            
+
+            
+
+            elif menu_ativo == "3":
+                prompt_personalizado = prompt_exame_ordem.format(body_message=body_message)
+                chat = model_exame.start_chat(history=message_history)
+                chat.send_message(prompt_personalizado)
+                response = chat.last.text
+
+
+            elif menu_ativo == "4":
+
+
+                prompt_personalizado = prompt_salas_clube.format(body_message=body_message)
+                chat = model_salas_clube.start_chat(history=message_history)
+                chat.send_message(prompt_personalizado)
+                response = chat.last.text
+
+            
+            elif menu_ativo == "5":
+                prompt_personalizado = prompt_ted.format(body_message=body_message)
+                chat = model_ted.start_chat(history=message_history)
+                chat.send_message(prompt_personalizado)
+                response = chat.last.text
+
+                
+            elif menu_ativo == "6":
+                prompt_personalizado = prompt_sociedades.format(body_message=body_message)
+                chat = model_sociedades.start_chat(history=message_history)
+                chat.send_message(prompt_personalizado)
+                response = chat.last.text
+
+            elif menu_ativo == "7":
+                prompt_personalizado = prompt_inscricao.format(body_message=body_message)
+                chat = model_inscricao.start_chat(history=message_history)
+                chat.send_message(prompt_personalizado)
+                response = chat.last.text
+
+            elif menu_ativo == "8":
+                prompt_personalizado = prompt_anuidade.format(body_message=body_message)
+                chat = model_anuidade.start_chat(history=message_history)
+                chat.send_message(prompt_personalizado)
+                response = chat.last.text
+
+            elif menu_ativo == "9":
+                prompt_personalizado = prompt_certificado.format(body_message=body_message)
+                chat = model_certificado.start_chat(history=message_history)
+                chat.send_message(prompt_personalizado)
+                response = chat.last.text
+                
+
 
         else:
-            convo = model_introducao.start_chat(history=message_history)
-            convo.send_message(body_message) 
-            response = convo.last.text # 
+            condicao = (get_condicao_atual(tel) or "").strip().lower()
+            print(f"[DEBUG] CONDICAO: '{condicao}'")
 
+            history_reduzido = message_history[-16:]
 
+            if condicao == "cadastrado":
+                print("[DEBUG] Usuário cadastrado - usando model_1")
+                chat = model_1.start_chat(history=history_reduzido)
+                response = chat.send_message(body_message).text
 
+            else:
+                print("[DEBUG] Usuário novo - usando model_introducao")
+                chat = model.start_chat(history=history_reduzido)
+                response = chat.send_message(body_message).text
+
+       
         
 
         # Verifica se existem instruções ou comandos enviados pela IA e faz a devida separação da mensagem
@@ -253,8 +570,23 @@ def receive():
             store_message(tel, role, treated_response, id_message)              # Salva mensagem em banco NO-SQL. 
 
         # Caso exista alguma instrução, analisa a mesma e dá o tratamento devido    
-        if instruction != "":                                       
-            handle_instruction(instruction, tel)
+        if instruction != "":
+
+            if instruction.startswith("#Ouvidoria"):
+                handle_instruction(
+                    instruction,
+                    tel,
+                    nome_contato,
+                    cidade_contato,
+                    estado_contato,
+                    area_contato
+                )
+
+            elif instruction.startswith("#CMC"):
+                handle_cmc_instruction(instruction, tel)
+
+            else:
+                print(f"[ERRO] Instrução desconhecida: {instruction}")
 
       
              
@@ -436,7 +768,7 @@ def store_contact(tel):
         "Nome": "",
         "Tipo_Contato": "Ativos",
         "timestamp": int(time.time()),
-        "condicao_atual": ""  # <-- campo novo aqui
+        "condicao": "novo"  # <-- campo novo aqui
     })
 
 # -> Atualiza Contato
@@ -455,20 +787,27 @@ def update_contact(tel, nome, area, numero_oab):
 
 # -> Verifica se existem instruções ou comandos enviados pela IA e faz a devida separação da mensagem
 def response_treatment(message: str):
-    treatad_message = message
+    treated_message = message
     instruction = ""
-    
-    instruction_position = message.find("#Ouvidoria")    
-    end_instruction_position = message.find("#End")  
 
-    if instruction_position != -1:
-        instruction = message[instruction_position:end_instruction_position]                
+    start = message.find("#")
+    end = message.find("#End")
 
-    return treatad_message, instruction
+    if start != -1 and end != -1:
+        instruction = message[start:end+4]  # inclui "#End"
+
+    return treated_message, instruction
 
 # -> Analisa instrução e dá o devido tratamento
 # -> Para acréscimos de novas instruções devem ser implementados ajustes no Prompt e no código
-def handle_instruction(instruction: str, tel):
+def handle_instruction(
+    instruction: str,
+    tel,
+    nome_contato=None,
+    cidade_contato=None,
+    estado_contato=None,
+    area_contato=None
+):
     def get_detail(details, index):
         try:
             return details[index].strip()
@@ -479,7 +818,7 @@ def handle_instruction(instruction: str, tel):
     instruction_type = details[2]
    
 
-    for i, val in enumerate(details):
+    for i, val in enumerate(details): 
         print(f"details[{i}]: {val}")
     # Instrução referente a Registro de Chamados
     if instruction_type == "NewRequest":
@@ -489,26 +828,39 @@ def handle_instruction(instruction: str, tel):
             protocolo_id = f"{tel}_{timestamp}"
 
     
-            nome = (details[3] if len(details) > 2 else "sem nome")
-            nascimento = details[4] if len(details) > 3 else ""
-            cidade = details[5] if len(details) > 4 else ""
-            area = details[6] if len(details) > 5 else ""
-            numero = details[7] if len(details) > 6 else ""
-            descricao = details[8] if len(details) > 7 else ""
-            imagem = imagens_pendentes.pop(tel, "sem imagem")
+            nome_prompt = get_detail(details, 3)
+            nome = nome_contato if nome_contato else nome_prompt
+
+            
+
+            cidade_prompt = get_detail(details, 5)
+            cidade = cidade_contato if cidade_contato else cidade_prompt
+
+            estado_prompt = get_detail(details, 6)
+            estado = estado_contato if estado_contato else estado_prompt
+
+            area_prompt = get_detail(details, 7)
+            area = area_contato if area_contato else area_prompt
+
+            numero = get_detail(details, 8)
+            descricao = get_detail(details, 4)
+
+            imagem = imagens_pendentes.get(tel, "sem imagem")
+            setor = get_detail(details, 6)
         
 
             data = {
                 "id": protocolo_id,
                 "nome": nome,               
                 "tel": tel,
-                "nascimento": nascimento,
                 "cidade": cidade,
+                "estado": estado,
                 "area": area,
                 "numero_oab": numero,
                 "descricao": descricao,
                 "imagem": imagem,
-                "status": "EM ANÁLISE",
+                "setor": setor,
+                "status": "NOVA",
                 "timestamp": timestamp                
         }  
 
@@ -516,16 +868,66 @@ def handle_instruction(instruction: str, tel):
             print(f"[DEBUG] Nome extraído: '{nome}'")
             update_contact(tel, nome, area, numero)
             print(f"[DEBUG] Nome extraído: '{nome}'")
+            set_condicao_cadastrado(tel)
             mensagem_protocolo = f"Sua solicitação foi registrada com sucesso! Seu protocolo é: {protocolo_id}"
             send_text_message(tel, mensagem_protocolo)
-            resetar_condicao_usuario(tel)
+            
             
            
         except Exception as e:
             insert_internal_error("requests", e, tel)        
     else:
         insert_internal_error("requests", f"Instrução desconhecida - {instruction}", tel)
-        
+
+
+def handle_cmc_instruction(instruction: str, tel):
+    def get_detail(details, index):
+        try:
+            return details[index].strip()
+        except IndexError:
+            return ""
+
+    try:
+        details = instruction.split("#")
+
+        # Segurança básica
+        if len(details) < 6:
+            print("[ERRO] Instrução CMC incompleta")
+            return
+
+        tipo = details[2]
+
+        if tipo == "Cadastro":
+            nome = get_detail(details, 3)
+            data = get_detail(details, 4)
+            cidade = get_detail(details, 5)
+            estado = get_detail(details, 6)
+            area = get_detail(details, 7)
+            numero = get_detail(details, 8)
+            
+            
+
+            print(f"[CMC] Cadastro recebido: {nome}, {numero}")
+
+            # 🔥 Atualiza ou cria no Firestore
+            db.collection("contacts").document(tel).set({
+                "Nome": nome,
+                "data_nascimento": data,
+                "cidade": cidade,
+                "estado": estado,
+                "area": area,
+                "numero_oab": numero,
+                "condicao": "cadastrado"
+            }, merge=True)
+
+            
+
+    except Exception as e:
+        insert_internal_error("cmc", e, tel)
+
+
+
+
 # . Insere Chamado em Banco de Dados
 def insert_request(colection, data):
     doc_ref = db.collection(colection).document()
@@ -570,19 +972,17 @@ def limpar_resposta(texto):
 
 
 
-
-
 def get_condicao_atual(tel):
     doc_ref = db.collection("contacts").document(tel)
     doc = doc_ref.get()
     if doc.exists:
-        return doc.to_dict().get("condicao_atual", "")
+        return doc.to_dict().get("condicao", "")
     return ""
 
 
-def set_condicao_atual(tel, condicao):
+def set_condicao_cadastrado(tel):
     doc_ref = db.collection("contacts").document(tel)
-    doc_ref.update({"condicao_atual": condicao})
+    doc_ref.update({"condicao_atual": "cadastrado"})
 
 
 def verificar_cadastro_completo(tel):
@@ -599,3 +999,81 @@ def resetar_condicao_usuario(tel):
         contato.reference.update({
             "condicao_atual": "teste"
         })
+
+def buscar_dados_por_telefone(tel):
+    docs = (
+        db.collection("requests")
+        .where("tel", "==", tel)
+        .limit(1)  # pega só o primeiro que encontrar
+        .stream()
+    )
+
+    for doc in docs:
+        dados = doc.to_dict()
+        return {
+            "nome": dados.get("nome"),
+            "cidade": dados.get("cidade"),
+            "estado": dados.get("estado"),
+            "area": dados.get("area")
+        }
+
+    return None  # se não encontrar
+
+def limpar_intro_do_historico(history):
+    if not history:
+        return history
+
+    history_filtrado = []
+
+    for msg in history:
+        # ajuste o texto chave para algo fixo da sua intro
+        if "Eu sou Norma" not in str(msg):
+            history_filtrado.append(msg)
+
+    return history_filtrado
+
+
+def salvar_menu_ativo(tel, menu):
+    db.collection("contacts").document(tel).set({
+        "menu_ativo": menu,
+        "menu_timestamp": int(time.time())  # salva horário atual
+    }, merge=True)
+
+
+def buscar_menu_ativo(tel):
+    doc = db.collection("contacts").document(tel).get()
+
+    if not doc.exists:
+        return None
+
+    data = doc.to_dict()
+    menu = data.get("menu_ativo")
+    timestamp = data.get("menu_timestamp")
+
+    if not menu or not timestamp:
+        return None
+
+    agora = int(time.time())
+
+    # ⏱️ TEMPO DE EXPIRAÇÃO (em segundos)
+    TEMPO_EXPIRACAO = 60  # 5 minutos
+
+    if agora - timestamp > TEMPO_EXPIRACAO:
+        print("[MENU] Expirou, limpando...")
+        limpar_menu_ativo(tel)
+        return None
+
+    return menu
+
+
+def limpar_menu_ativo(tel):
+    db.collection("contacts").document(str(tel)).set(
+        {"menu_ativo": ""},
+        merge=True
+    )
+
+def limpar_menu_ativo(tel):
+    db.collection("contacts").document(tel).update({
+        "menu_ativo": "",
+        "menu_timestamp": 0
+    })
